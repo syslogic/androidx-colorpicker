@@ -51,7 +51,7 @@ abstract class BasePainter(override val intrinsicSize: Size) : Painter() {
     var trackerStrokeColorInner by Delegates.notNull<Int>()
 
     /** Native Canvas */
-    protected lateinit var canvas: NativeCanvas
+    protected lateinit var canvas: android.graphics.Canvas
 
     /** Boundaries */
     protected lateinit var outerRect: RectF

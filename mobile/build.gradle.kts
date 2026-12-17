@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.androidx.navigation.safeargs)
     alias(libs.plugins.kotlin.compose.compiler)
-    alias(libs.plugins.kotlin.android)
+    // alias(libs.plugins.kotlin.android)
     // alias(libs.plugins.builtin.kotlin)
     // alias(libs.plugins.legacy.kapt)
 }
@@ -30,7 +30,11 @@ composeCompiler {
 
 configure<ApplicationExtension> {
     namespace = "io.syslogic.colorpicker.demo"
-    compileSdk = Integer.parseInt(libs.versions.android.compile.sdk.get())
+    compileSdk {
+        version = release(Integer.parseInt(libs.versions.android.compile.sdk.major.get())) {
+            minorApiLevel = Integer.parseInt(libs.versions.android.compile.sdk.minor.get())
+        }
+    }
 
     defaultConfig {
         applicationId = "io.syslogic.colorpicker.demo"

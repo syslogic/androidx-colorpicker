@@ -4,14 +4,12 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
-    // alias(libs.plugins.builtin.kotlin)
     id("maven-publish")
 }
 
-@Suppress("PropertyName") val GITHUB_DEV: String by project
-@Suppress("PropertyName") val GITHUB_EMAIL: String by project
-@Suppress("PropertyName") val GITHUB_HANDLE: String by project
+@Suppress("PropertyName") val GITHUB_DEV: String = project.findProperty("GITHUB_DEV") as String
+@Suppress("PropertyName") val GITHUB_EMAIL: String = project.findProperty("GITHUB_EMAIL") as String
+@Suppress("PropertyName") val GITHUB_HANDLE: String = project.findProperty("GITHUB_HANDLE") as String
 
 base {
     archivesName = "colorpicker_legacy_${libs.versions.app.version.name.get()}"
@@ -26,15 +24,17 @@ kotlin {
 
 configure<LibraryExtension> {
     namespace = "io.syslogic.colorpicker.legacy"
-    compileSdk = Integer.parseInt(libs.versions.android.compile.sdk.get())
-
+    compileSdk {
+        version = release(Integer.parseInt(libs.versions.android.compile.sdk.major.get())) {
+            minorApiLevel = Integer.parseInt(libs.versions.android.compile.sdk.minor.get())
+        }
+    }
     defaultConfig {
         minSdk = Integer.parseInt(libs.versions.android.min.sdk.get())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles(rootProject.file("consumer.pro").absolutePath)
     }
 
-    @Suppress("UnstableApiUsage")
     sourceSets {
         named("main") {
             java.directories.add("src/main/java")
